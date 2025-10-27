@@ -1,0 +1,365 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_GeneralLayoutPage1.cshtml";
+}
+<section class="home-two-slide d-flex align-items-center">
+<div class="container">
+<div class="row ">
+<div class="col-lg-8 col-12" data-aos="fade-up">
+<div class="home-slide-face">
+<div class="home-slide-text ">
+<h5>The Leader in Online Learning</h5>
+<h1>Engaging & Accessible Online Courses For All</h1>
+</div>
+<div class="banner-content">
+<form class="form" name="store" id="store" method="post" action="https://dreamslms.dreamguystech.com/html/course-list.html">
+<div class="form-inner">
+<div class="input-group">
+<span class="drop-detail">
+<select class="form-control select" name="storeID">
+<option value="0">Select Category</option>
+<option value="1">Category One</option>
+<option value="1">Category Two</option>
+</select>
+</span>
+<input type="email" class="form-control" placeholder="Search School, Online eductional centers, etc">
+<button class="btn btn-primary sub-btn" type="submit">Search</button>
+</div>
+</div>
+</form>
+</div>
+<div class="trust-user-two">
+<p>Trusted by over 15K Users worldwide since 2022</p>
+<div class="rating-two">
+<span>4.4</span>
+<i class="fas fa-star filled"></i>
+<i class="fas fa-star filled"></i>
+<i class="fas fa-star filled"></i>
+<i class="fas fa-star filled"></i>
+<i class="fas fa-star filled"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="shapes">
+<img class="shapes-one" src="~/Content/assets/img/bg/home-right.png" alt>
+<img class="shapes-two" src="~/Content/assets/img/bg/home-right-bottom.png" alt>
+<img class="shapes-middle" src="~/Content/assets/img/bg/home-middle.png" alt>
+<img class="shapes-four wow animate__animated animate__slideInLeft" src="~/Content/assets/img/bg/home-left.png" alt>
+</div>
+
+</div>
+</section>
+
+
+
+
+
+<section class="topcategory-sec">
+<div class="container">
+<div class="header-two-title text-center" data-aos="fade-up">
+<p class="tagline">Favourite Course</p>
+<h2>Top Category</h2>
+<div class="header-two-text">
+<p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eget aenean accumsan bibendum gravida maecenas augue elementum et neque. Suspendisse imperdiet.</p>
+</div>
+</div>
+<div class="top-category-group">
+<div class="row">
+@if(Model!=null)
+            {
+                foreach(var row in Model.Tables[0].Rows)
+                {
+<div class="col-xl-3 col-lg-6 col-md-6 col-sm-12 d-flex" data-aos="fade-down">
+<div class="categories-item flex-fill">
+<div class="categories-icon">
+<img src="~/Content/pic/@row["catpic"]" alt="Angular Development">
+</div>
+<div class="categories-content">
+    <a href="/home/categorywisecourse?catid=@row["catid"]"><h3>@row["catname"]</h3></a>
+<p>@row["totalcourse"] Courses</p>
+</div>
+</div>
+</div>
+    }
+}
+
+
+</div>
+</div>
+
+<div class="col-lg-12">
+<div class="more-details text-center" data-aos="fade-down">
+<a href="/home/Categorywisecourse" class="discover-btn">View all Category <i class="fas fa-arrow-right ms-2"></i></a>
+</div>
+</div>
+
+</div>
+</section>
+
+
+<section class="featured-courses-sec">
+<div class="patter-one-main">
+<img class="patter-one" src="~/Content/assets/img/bg/patter-one.png" alt>
+</div>
+<div class="container">
+<div class="header-two-title text-center" data-aos="fade-up">
+<p class="tagline">What’s New</p>
+<h2>Featured Courses</h2>
+<div class="header-two-text m-auto text-center d-block">
+<p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eget aenean accumsan bibendum gravida maecenas augue elementum et neque. Suspendisse imperdiet.</p>
+</div>
+</div>
+<div class="featured-courses-two" id="coursediv">
+<div class="row">
+
+@if(Model!=null)
+{
+    if (Model.Tables[1].Rows.Count>0)
+    {
+        foreach(System.Data.DataRow row in Model.Tables[1].Rows)
+        {
+<div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 d-flex" data-aos="fade-down">
+<div class="featured-details-two">
+<div class="product-item-two">
+<div class="product-img-two">
+<a href="/home/coursedetail?course_id=@row["id_course"]">
+<img src="~/Content/pic/@row["Course_Thumbnail"]" height="187" width="404">
+</a>
+<div class="price-text">
+<h4><span>@row["catname"]</span></h4>
+</div>
+</div>
+<div class="course-details-content">
+    <div class="image-info">
+        <img src="~/Content/pic/@row["Profile_pic"]" height="60" width="60">
+    </div>
+    <div class="rating">
+        <i class="fas fa-star filled"></i>
+        <i class="fas fa-star filled"></i>
+        <i class="fas fa-star filled"></i>
+        <i class="fas fa-star filled"></i>
+        <i class="fas fa-star filled"></i>
+        <span class="ms-3">203 reviews</span>
+    </div>
+    <div class="name-text featured-info-two">
+        <h3 class="title instructor-text"><a href="/home/coursedetail?course_id=@row["id_course"]">@row["Course_Title"]</a></h3>
+        <p class="me-3">By<span class="text-danger ms-2">@row["name"]</span></p>
+    </div>
+    <div class="rating">
+        <p>Total Videos @row["Totallectures"]</p>
+    </div>
+    <div class="featured-info-time d-flex align-items-center">
+        <div class="hours-time-two d-flex align-items-center">
+            <span><i class="fa-regular fa-clock me-2"></i></span>
+            <p>@if (row["totalduration"] != DBNull.Value)
+            {
+                int dur = Convert.ToInt32(row["totalduration"]);
+                int min = dur % 60;
+                int hr = dur / 60;
+                <span>@hr hr @min
+                </span>
+            }</p>
+        </div>
+        <div class="course-view d-inline-flex align-items-center">
+            <div class="course-price">
+                <h3>₹@row["Course_Final_Fee"] <span>₹@row["Course_Fee"]</span></h3>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</div>
+        }
+    }
+}
+
+</div>
+</div>
+
+<div class="col-lg-12" data-aos="fade-up">
+<div class="more-details text-center">
+<a href="/home/categorywisecourse" class="discover-btn">View all Courses <i class="fas fa-arrow-right ms-2"></i></a>
+</div>
+</div>
+
+</div>
+</section>
+
+
+
+
+
+<section class="testimonial-sec">
+<div class="container">
+<div class="testimonial-two-img">
+<img src="~/Content/assets/img/bg/map-user.png" alt class="img-fluid">
+</div>
+<div class="testimonial-subhead-two">
+<div class="col-xl-8 col-lg-10 col-md-10 mx-auto" data-aos="fade-down">
+<div class="testimonial-inner">
+<div class="header-two-title testimonial-head-two text-center">
+<h2 data-aos="fade-down">Join over <span>5 Million</span> Students</h2>
+<div class="header-two-text text-center">
+<p>Get certified, master modern tech skills, and level up your career — whether you’re starting out or a seasoned pro. 95% of eLearning learners report our hands-on content directly helped their careers.</p>
+</div>
+</div>
+<div class="row text-center">
+<div class="col-md-4 col-sm-12" data-aos="fade-up">
+<div class="course-count-two course-count">
+<h4><span class="counterUp text-orange">253,085</span></h4>
+<h5>Students Enrolled</h5>
+</div>
+</div>
+<div class="col-md-4 col-sm-12" data-aos="fade-up">
+<div class="course-count-two  course-count">
+<h4><span class="counterUp text-green">1,205</span></h4>
+<h5>Total Courses</h5>
+</div>
+</div>
+<div class="col-md-4 col-sm-12" data-aos="fade-up">
+<div class="course-count-two  course-count">
+<h4><span class="counterUp text-blue">253,085</span></h4>
+<h5>Students Worldwide</h5>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<section class="real-reviews-sec">
+<div class="container">
+<div class="header-two-title text-center" data-aos="fade-up">
+<p class="tagline">About Our Company</p>
+<div class="header-two-text text-center mx-auto">
+    <p class="mb-0">Join us on this journey of growth and exploration, where technology meets ambition.</p>
+</div>
+</div>
+<div class="real-reviews-group">
+<div class="row align-items-center">
+<div class="col-lg-6  col-md-12 col-sm-12" data-aos="fade-up">
+<div class="reviews-img">
+    <div class="col-sm-12 mb-5">
+        <iframe width="100%" height="300" src="https://www.youtube.com/embed/mzYrNmto1m8?si=MZarRSaYrTZUW8V7" frameborder="1" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+    </div>
+</div>
+</div>
+<div class="col-lg-6 col-md-12 col-md-12" data-aos="fade-up">
+<div class="owl-carousel real-reviews owl-theme">
+<div class="item">
+<div class="real-reviews-grid">
+<div class="review-content">
+    <h5 class="mt-5 pt-3">At Techpile, we are dedicated to advancing technology and empowering individuals.</h5>
+    <p style="font-size:12px">
+        Techpile is founded by some young engineers who have mastered the IT sector with Objective to achieve the High Esteem Goals in the Sector across the Nation & Beyond.<br />
+        Techpile Technologies is an innovative organization specialized in both Software and Hardware Development and Training.<br />
+        Techpile has always been the best and most approved organisation for Summer & Industrial Training & Appreenticeship programs by Students of Entire region.<br />
+        With commitment to excellence, we strive to push the boundaries of what is possible in the digital realm by delivering high-quality software robust hardware solutions, and comprehensive training programs that propel our clients and trainees towards unprecedented success.<br /><br />
+    </p>
+</div>
+<div class="review-top">
+<div class="review-info">
+<h3 data-aos="fade-up"></h3>
+<h5 data-aos="fade-up">CEO & Chairman</h5>
+</div>
+</div>
+</div>
+</div>
+<div class="item">
+<div class="real-reviews-grid">
+<div class="review-content">
+<h3>Helps us to improve our productivity</h3>
+<p>High-definition video is video of higher resolution and quality than standard-definition. While there is no standardized meaning for high-definition, generally any video.High-definition video is video of higher resolution and quality than standard-definition. While there is no standardized meaning for high-definition, generally any video.High-definition video is video of higher resolution and quality than standard-definition. While there is no standardized meaning for high-definition, generally any video.High-definition video is video of higher resolution and quality than standard-definition. While there is no standardized meaning for high-definition, generally any video.</p>
+</div>
+<div class="review-top">
+<div class="review-info">
+<h3 data-aos="fade-up">Julian Adrose</h3>
+<h5 data-aos="fade-up">Manager</h5>
+</div>
+</div>
+</div>
+</div>
+<div class="item">
+<div class="real-reviews-grid">
+<div class="review-content">
+<h3>Helps us to improve our productivity</h3>
+<p>High-definition video is video of higher resolution and quality than standard-definition. While there is no standardized meaning for high-definition, generally any video.High-definition video is video of higher resolution and quality than standard-definition. While there is no standardized meaning for high-definition, generally any video.High-definition video is video of higher resolution and quality than standard-definition. While there is no standardized meaning for high-definition, generally any video.High-definition video is video of higher resolution and quality than standard-definition. While there is no standardized meaning for high-definition, generally any video.</p>
+</div>
+<div class="review-top">
+<div class="review-info">
+<h3>Gallegos</h3>
+<h5>CEO & MD</h5>
+</div>
+</div>
+</div>
+</div>
+<div class="item">
+<div class="real-reviews-grid">
+<div class="review-content">
+<h3>Helps us to improve our productivity</h3>
+<p>High-definition video is video of higher resolution and quality than standard-definition. While there is no standardized meaning for high-definition, generally any video.High-definition video is video of higher resolution and quality than standard-definition. While there is no standardized meaning for high-definition, generally any video.High-definition video is video of higher resolution and quality than standard-definition. While there is no standardized meaning for high-definition, generally any video.High-definition video is video of higher resolution and quality than standard-definition. While there is no standardized meaning for high-definition, generally any video.</p>
+</div>
+<div class="review-top">
+<div class="review-info">
+<h3>William George</h3>
+<h5>CEO & Chairman</h5>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-12 d-flex justify-content-between align-items-center">
+<div class="owl-nav slide-nav-8 nav-control"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="client-two-carousel">
+<div class="lead-group-slider owl-carousel owl-theme">
+<div class="item">
+<div class="lead-img">
+<img class="img-fluid" alt src="~/Content/assets/img/lead-01.png">
+</div>
+</div>
+<div class="item">
+<div class="lead-img">
+<img class="img-fluid" alt src="~/Content/assets/img/lead-02.png">
+</div>
+</div>
+<div class="item">
+<div class="lead-img">
+<img class="img-fluid" alt src="~/Content/assets/img/lead-03.png">
+</div>
+</div>
+<div class="item">
+<div class="lead-img">
+<img class="img-fluid" alt src="~/Content/assets/img/lead-04.png">
+</div>
+</div>
+<div class="item">
+<div class="lead-img">
+<img class="img-fluid" alt src="~/Content/assets/img/lead-05.png">
+</div>
+</div>
+<div class="item">
+<div class="lead-img">
+<img class="img-fluid" alt src="~/Content/assets/img/lead-06.png">
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+

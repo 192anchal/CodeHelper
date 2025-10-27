@@ -1,0 +1,250 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from dreamslms.dreamguystech.com/html/index-two.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 09 Oct 2023 12:21:07 GMT -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <title>Dreams LMS</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="~/Content/assets/img/favicon.svg">
+
+    <link rel="stylesheet" href="~/Content/assets/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="~/Content/assets/plugins/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="~/Content/assets/plugins/fontawesome/css/all.min.css">
+
+    <link rel="stylesheet" href="~/Content/assets/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/Content/assets/css/owl.theme.default.min.css">
+
+    <link rel="stylesheet" href="~/Content/assets/plugins/feather/feather.css">
+
+    <link rel="stylesheet" href="~/Content/assets/plugins/slick/slick.css">
+    <link rel="stylesheet" href="~/Content/assets/plugins/slick/slick-theme.css">
+
+    <link rel="stylesheet" href="~/Content/assets/plugins/select2/css/select2.min.css">
+
+    <link rel="stylesheet" href="~/Content/assets/plugins/swiper/css/swiper.min.css">
+
+    <link rel="stylesheet" href="~/Content/assets/plugins/aos/aos.css">
+
+    <link rel="stylesheet" href="~/Content/assets/css/style.css">
+</head>
+<body class="home-two">
+
+    <div class="main-wrapper">
+
+        <header class="header header-two">
+            <div class="sticky-top">
+                <nav class="navbar navbar-expand-lg header-nav scroll-sticky">
+                    <div class="container">
+                        <div class="navbar-header">
+                            <a id="mobile_btn" href="javascript:void(0);">
+                                <span class="bar-icon">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </span>
+                            </a>
+                            <a href="/home/index" class="navbar-brand logo">
+                                <img src="~/Content/assets/img/logo/logo.png"  style="width:250px;" alt="Logo"/>
+                            </a>
+                        </div>
+                        <div class="main-menu-wrapper">
+                            <div class="menu-header">
+                                <a href="/home/index" class="menu-logo">
+                                    <img src="~/Content/assets/img/logo.svg" class="img-fluid" alt="Logo">
+                                </a>
+                                <a id="menu_close" class="menu-close" href="javascript:void(0);">
+                                    <i class="fas fa-times"></i>
+                                </a>
+                            </div>
+                            <ul class="main-nav">
+                                <li class="has-submenu menu-effect active">
+                                    <a href="/home/index">Home</a>
+
+                                </li>
+                                <li class="has-submenu menu-effect ">
+                                    <a href="/home/Categorywisecourse">Explore Courses</a>
+
+                                </li>
+                            </ul>
+                        </div>
+                        <ul class="nav header-navbar-rht">
+                            @if (!User.Identity.IsAuthenticated)
+                            {
+                                <li class="nav-item">
+                                    <a class="login-head button" href="/home/login">Login</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="signin-head" href="/home/registration">Sign up</a>
+                                </li>
+                            }
+
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <li class="nav-item">
+                                    <a class="login-head button" href="/home/mycourse">My Courses</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="signin-head" href="/home/logout">Logout</a>
+
+                                </li>
+                            }
+
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        @RenderBody()
+
+        <footer class="footer footer-two aos" data-aos="fade-up">
+
+            <div class="footer-top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+
+                            <div class="footer-widget footer-about">
+                                <div class="footer-logo">
+                                    <img src="~/Content/assets/img/logo/logo.png" alt="logo" style="height:100%; width:250px;"/>
+                                   
+                                </div>
+                                <div class="footer-about-content">
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut consequat mauris Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut consequat mauris</p>
+                                </div>
+                                <div class="social-icon">
+                                    <ul>
+                                        <li>
+                                            <a href="#" target="_blank"><i class="feather-facebook"></i></a>
+                                        </li>
+                                        <li>
+                                            <a href="#" target="_blank"><i class="feather-twitter"></i></a>
+                                        </li>
+                                        <li>
+                                            <a href="#" target="_blank"><i class="feather-instagram"></i></a>
+                                        </li>
+                                        <li>
+                                            <a href="#" target="_blank"><i class="feather-linkedin"></i></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-sm-6 col-12">
+
+                            <div class="footer-widget footer-menu footer-menu-two">
+                                <h2 class="footer-title">For Admin</h2>
+                                <ul>
+                                    <li><a href="instructor-profile.html">Profile</a></li>
+                                    <li><a href="/default/Adminlogin">Login</a></li>
+                                    <li><a href="/home/registration">Register</a></li>
+                                    <li><a href="instructor-list.html">Instructor</a></li>
+                                    <li><a href="deposit-instructor-dashboard.html"> Dashboard</a></li>
+                                </ul>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-sm-6 col-12">
+
+                            <div class="footer-widget footer-menu footer-menu-two">
+                                <h2 class="footer-title">For Student</h2>
+                                <ul>
+                                    <li><a href="/home/profile">Profile</a></li>
+                                    <li><a href="/home/login">Login</a></li>
+                                    <li><a href="/home/REGISTRATION">Register</a></li>
+                                    <li><a href="students-list.html">Student</a></li>
+                                    <li><a href="deposit-student-dashboard.html"> Dashboard</a></li>
+                                </ul>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+
+                            <div class="footer-widget footer-contact footer-contact-two">
+                                <h2 class="footer-title">Address</h2>
+                                <div class="footer-contact-widget">
+                                    <div class="footer-address">
+                                        <h6>Location</h6>
+                                        <p>
+                                            Plot No-43, Behind H.P Petrol Pump,<br>
+                                            Tedhi Pulia Ring Rd, Sector 5,<br>
+                                            Vikas Nagar, Lucknow <br>
+                                            Uttar Pradesh 226022
+                                        </p>
+                                    </div>
+                                    <h6>Email Address</h6>
+                                    <p>
+                                        <a href="mailto:techpilelko@gmail.com">techpilelko@gmail.com</a><br/>
+                                        <a href="mailto:hr@techpile.in">hr@techpile.in</a>
+                                    </p>
+                                    <h6>Phone number</h6>
+                                    <p class="mb-0">
+                                        <a href="tel:+91 7007237006">+91 7007237006</a><br/>
+                                        <a href="tel:+91 8052978684">+91 8052978684</a>
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="footer-bottom">
+                <div class="container">
+
+                    <div class="copyright">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12">
+                                <div class="copyright-text">
+                                    <p class="mb-0">&copy; 2024 Techpile Technology 2024 || Developed By Techhpile-Techical Team</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+                                <div class="privacy-policy">
+                                    <ul>
+                                        <li><a href="term-condition.html">Terms & Condition</a></li>
+                                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                                        <li><a href="support.html">Contact Us</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <script data-cfasync="false" src="../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script src="~/Content/assets/js/jquery-3.6.0.min.js"></script>
+
+    <script src="~/Content/assets/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/Content/assets/js/owl.carousel.min.js"></script>
+
+    <script src="~/Content/assets/plugins/aos/aos.js"></script>
+
+    <script src="~/Content/assets/js/jquery.waypoints.js"></script>
+    <script src="~/Content/assets/js/jquery.counterup.min.js"></script>
+
+    <script src="~/Content/assets/plugins/select2/js/select2.min.js"></script>
+
+    <script src="~/Content/assets/plugins/slick/slick.js"></script>
+
+    <script src="~/Content/assets/plugins/swiper/js/swiper.min.js"></script>
+
+    <script src="~/Content/assets/js/script.js"></script>
+</body>
+
+<!-- Mirrored from dreamslms.dreamguystech.com/html/index-two.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 09 Oct 2023 12:21:27 GMT -->
+</html>
